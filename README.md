@@ -13,8 +13,33 @@
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> · <a href="#choose-your-change-budget">Modes</a> · <a href="#what-the-agent-does">Workflow</a> · <a href="#read-the-evidence">Evidence</a>
+  <a href="#project-revival">Project revival</a> · <a href="#install">Install</a> · <a href="#choose-your-change-budget">Modes</a> · <a href="#what-the-agent-does">Workflow</a> · <a href="#read-the-evidence">Evidence</a>
 </p>
+
+## Project Revival
+
+- **Project Revival Audit** assesses a dormant, inherited, or unfinished repository. It runs the consumer workflow where possible, checks the result, and ranks defects and unfinished work. It leaves the target checkout untouched and produces a recovery plan. [Read the audit skill](skills/project-revival-audit/SKILL.md)
+- **Project Revival Execution** implements the authorized plan in phases. It delegates bounded tasks, uses relevant installed skills, verifies integrated changes, and tracks disposable artifacts for cleanup. A checkpoint lets the work resume across sessions. [Read the execution skill](skills/project-revival-execution/SKILL.md)
+
+Install both for Codex across projects from a local checkout of this skill repository.
+
+```bash
+npx skills add . --skill project-revival-audit --skill project-revival-execution -a codex -g --copy
+```
+
+Run the audit in the target project.
+
+```text
+Use $project-revival-audit to assess this project.
+```
+
+When ready to implement the recovery plan, give the execution skill the report or its location.
+
+```text
+Use $project-revival-execution to implement the recovery plan from this audit.
+```
+
+To resume in a later chat, give the execution skill the checkpoint location it reported.
 
 ## Optimize Server Performance
 
